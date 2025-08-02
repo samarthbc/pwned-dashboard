@@ -1,0 +1,336 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>pwned panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+    }
+    .blinker::after {
+      content: '_';
+      animation: blink 1s steps(2, start) infinite;
+    }
+    @keyframes blink {
+      to { visibility: hidden; }
+    }
+    .fade-in {
+      animation: fade 0.5s ease-in-out;
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-black text-green-400 p-6 min-h-screen overflow-auto">
+
+  <h1 class="text-3xl mb-6 border-b border-green-600 pb-2">💻 CTF System Dashboard</h1>
+
+  <div id="log-container" class="flex flex-col-reverse space-y-reverse space-y-5"></div>
+
+  <p class="text-green-300 mt-6 blinker">Awaiting pwnage...</p>
+
+  <script>
+    const logContainer = document.getElementById('log-container');
+
+    const trollMessages = [
+      "lol this man clicked on malware",
+      "no way somebody downloaded a virus in 2025",
+      "keyboard warrior detected",
+      "ran curl | bash without reading, legend",
+      "admin reused 'password123' again 🤦",
+      "clicked a .exe from email... brave",
+      "this is why we can't have nice things",
+      "CTF box compromised in 30 seconds",
+      "reinstalled windows instead of fixing it",
+      "used ChatGPT for hacking advice 😏"
+    ];
+
+    function getRandomTrollMessage() {
+      return trollMessages[Math.floor(Math.random() * trollMessages.length)];
+    }
+
+    async function fetchData() {
+      try {
+        // Replace with your actual API call:
+        // const res = await fetch("https://your-api.com/data");
+        // const data = await res.json();
+
+        // Simulated API data
+        const data = {
+          system_name: "CTF-Box-" + Math.floor(Math.random() * 100),
+          user_name: "player" + Math.floor(Math.random() * 10),
+          os: ["Linux", "Windows", "macOS"][Math.floor(Math.random() * 3)],
+        };
+
+        const timestamp = new Date().toLocaleTimeString();
+        const troll = getRandomTrollMessage();
+
+        const logEntry = document.createElement('div');
+        logEntry.className = 'fade-in border border-green-700 bg-black/50 rounded-md p-4 shadow-md transition-all duration-300';
+
+        logEntry.innerHTML = `
+          <div class="text-green-300 mb-1">[${timestamp}]</div>
+          <div><span class="text-green-500">system_name:</span> ${data.system_name}</div>
+          <div><span class="text-green-500">user_name:</span> ${data.user_name}</div>
+          <div><span class="text-green-500">os:</span> ${data.os}</div>
+          <div class="mt-2 italic text-green-600">💬 ${troll}</div>
+        `;
+
+        // Prepend to top
+        logContainer.append(logEntry);
+
+      } catch (err) {
+        console.error("API Error:", err);
+      }
+    }
+
+    fetchData(); // Initial
+    setInterval(fetchData, 5000); // Every 5s
+  </script>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>pwned panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&display=swap');
+    
+    body {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      background: radial-gradient(circle at 50% 50%, #0a1a0a 0%, #000000 100%);
+    }
+    
+    .blinker::after {
+      content: '_';
+      animation: blink 1s steps(2, start) infinite;
+    }
+    
+    @keyframes blink {
+      to { visibility: hidden; }
+    }
+    
+    .fade-in {
+      animation: fadeSlide 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    @keyframes fadeSlide {
+      from { 
+        opacity: 0; 
+        transform: translateY(20px) scale(0.95);
+      }
+      to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1);
+      }
+    }
+    
+    .glow-border {
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.3), inset 0 0 20px rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+    }
+    
+    .terminal-bg {
+      background: linear-gradient(135deg, rgba(0, 20, 10, 0.9) 0%, rgba(0, 0, 0, 0.95) 100%);
+      backdrop-filter: blur(10px);
+    }
+    
+    .pulse-glow {
+      animation: pulseGlow 2s ease-in-out infinite alternate;
+    }
+    
+    @keyframes pulseGlow {
+      from { box-shadow: 0 0 10px rgba(34, 197, 94, 0.4); }
+      to { box-shadow: 0 0 20px rgba(34, 197, 94, 0.6), 0 0 30px rgba(34, 197, 94, 0.3); }
+    }
+    
+    .matrix-rain {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.1;
+    }
+    
+    .log-entry:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 25px rgba(34, 197, 94, 0.4);
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+<body class="bg-black text-green-400 min-h-screen overflow-auto">
+  
+  <!-- Matrix rain background -->
+  <div class="matrix-rain">
+    <canvas id="matrix-canvas"></canvas>
+  </div>
+
+  <!-- Main container -->
+  <div class="container mx-auto px-4 py-8 max-w-4xl">
+    
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold mb-4 pulse-glow inline-block px-6 py-3 rounded-lg terminal-bg glow-border">
+        <span class="text-green-300">👽</span> PWNED PANEL
+      </h1>
+      <div class="text-green-500 text-sm font-light tracking-wider">
+        [ YOU ALL GOT PWNED ]
+      </div>
+    </div>
+
+    <!-- Log container -->
+    <div id="log-container" class="flex flex-col space-y-4 mb-8"></div>
+
+    <!-- Status bar -->
+    <div class="text-center">
+      <div class="inline-flex items-center px-6 py-3 terminal-bg glow-border rounded-full">
+        <div class="w-2 h-2 bg-green-500 rounded-full mr-3 animate-pulse"></div>
+        <span class="text-green-300 text-sm blinker">Awaiting pwnage</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const logContainer = document.getElementById('log-container');
+
+    const trollMessages = [
+      "lol this man clicked on malware",
+      "no way somebody downloaded a virus in 2025",
+      "this one didn’t even use a sandbox, does he even know about sandbox?",
+      "trusts every binary like it's 2010",
+      "this is why phishing works",
+      "they thought it was part of the challenge 😭",
+      "no VM, no VPN, no problem (for us)",
+      "this guy logs into Gmail on the same box",
+      "they tried reversing it… it reversed them",
+      "ChatGPT couldnt save them"
+    ];
+
+    function getRandomTrollMessage() {
+      return trollMessages[Math.floor(Math.random() * trollMessages.length)];
+    }
+
+    async function fetchData() {
+      try {
+        // Replace with your actual API call:
+        // const res = await fetch("https://your-api.com/data");
+        // const data = await res.json();
+
+        // Simulated API data
+        const data = {
+          system_name: "CTF-Box-" + Math.floor(Math.random() * 100),
+          user_name: "player" + Math.floor(Math.random() * 10),
+          os: ["Linux", "Windows", "macOS"][Math.floor(Math.random() * 3)],
+        };
+
+        const timestamp = new Date().toLocaleTimeString();
+        const troll = getRandomTrollMessage();
+
+        const logEntry = document.createElement('div');
+        logEntry.className = 'log-entry fade-in terminal-bg glow-border rounded-lg p-5 max-w-2xl mx-auto transition-all duration-300 cursor-pointer';
+
+        logEntry.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <div class="text-green-300 text-sm font-mono">[${timestamp}]</div>
+            <div class="text-green-600 text-xs">● COMPROMISED</div>
+          </div>
+          
+          <div class="space-y-2 mb-4">
+            <div class="flex">
+              <span class="text-green-500 font-semibold min-w-[100px]">system:</span> 
+              <span class="text-green-300">${data.system_name}</span>
+            </div>
+            <div class="flex">
+              <span class="text-green-500 font-semibold min-w-[100px]">user:</span> 
+              <span class="text-green-300">${data.user_name}</span>
+            </div>
+            <div class="flex">
+              <span class="text-green-500 font-semibold min-w-[100px]">os:</span> 
+              <span class="text-green-300">${data.os}</span>
+            </div>
+          </div>
+          
+          <div class="border-t border-green-800 pt-3">
+            <div class="flex items-center text-green-400 text-sm italic">
+              <span class="mr-2">💬</span>
+              <span>${troll}</span>
+            </div>
+          </div>
+        `;
+
+        // Prepend to top
+        logContainer.prepend(logEntry);
+
+        // Limit to 10 entries
+        const entries = logContainer.children;
+        if (entries.length > 10) {
+          logContainer.removeChild(entries[entries.length - 1]);
+        }
+
+      } catch (err) {
+        console.error("API Error:", err);
+      }
+    }
+
+    // Matrix rain effect
+    function initMatrixRain() {
+      const canvas = document.getElementById('matrix-canvas');
+      const ctx = canvas.getContext('2d');
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const chars = '01アイウエオカキクケコサシスセソタチツテトナニﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜヲﾝ';
+      const fontSize = 14;
+      const columns = canvas.width / fontSize;
+      const drops = Array(Math.floor(columns)).fill(1);
+
+      function drawMatrix() {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#00ff41';
+        ctx.font = fontSize + 'px monospace';
+
+        for (let i = 0; i < drops.length; i++) {
+          const text = chars[Math.floor(Math.random() * chars.length)];
+          ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+          if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+          drops[i]++;
+        }
+      }
+
+      setInterval(drawMatrix, 35);
+    }
+
+    // Initialize
+    fetchData(); // Initial
+    setInterval(fetchData, 5000); // Every 5s
+    initMatrixRain();
+
+    // Handle window resize
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('matrix-canvas');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+
+</body>
+</html>
